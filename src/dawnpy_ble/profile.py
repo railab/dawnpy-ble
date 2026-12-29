@@ -22,7 +22,8 @@ BATTERY_LEVEL_CHAR_UUID = "00002a19-0000-1000-8000-00805f9b34fb"
 _SENSOR_SPECS = {
     "temperature": ("00002a6e-0000-1000-8000-00805f9b34fb", "<h", 100.0),
     "humidity": ("00002a6f-0000-1000-8000-00805f9b34fb", "<h", 100.0),
-    "pressure": ("00002a6d-0000-1000-8000-00805f9b34fb", "<I", 100.0),
+    # 0.1 Pa on air; the IO value is hPa.
+    "pressure": ("00002a6d-0000-1000-8000-00805f9b34fb", "<I", 1000.0),
     "uv_index": ("00002a76-0000-1000-8000-00805f9b34fb", "<h", 1.0),
     # Non-standard: 0x272A is not a Bluetooth SIG-assigned characteristic.
     "gas_resistance": (
