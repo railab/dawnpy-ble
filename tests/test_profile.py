@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pytest
-
 from dawnpy.descriptor.client import load_client_descriptor
 from dawnpy.descriptor.definitions.registry import IOTypeInfo, ProtoTypeInfo
 
@@ -44,8 +43,9 @@ class _ProfileObjectIdResolver:
 @pytest.fixture(autouse=True)
 def descriptor_types(monkeypatch):
     """Provide only the descriptor type registry needed by these tests."""
-    import dawnpy_ble.profile as profile_mod
     from dawnpy.descriptor.definitions import registry
+
+    import dawnpy_ble.profile as profile_mod
 
     registry.reset_type_registry()
     monkeypatch.setattr(registry, "_REGISTRY_LOADED", True)
@@ -141,6 +141,7 @@ def test_profile_maps_gpio_and_sensor_services():
         overview["service_details"]["ess"]["temperature"]["data"] == "dummyio3"
     )
     assert overview["service_details"]["imds"]["pressure"] == "dummyio8"
+    assert bindings["dummyio8"].scale == 1000.0
 
 
 def test_profile_maps_aios_metadata_wrapped_binding():
